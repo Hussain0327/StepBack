@@ -54,6 +54,19 @@ cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 ```
 
+### Frontend Auth Setup (Required)
+
+`apps/web/.env` must include:
+- `AUTH_SECRET`
+- At least one configured OAuth provider:
+  - `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`, and/or
+  - `GITHUB_ID` + `GITHUB_SECRET`
+
+If these are missing, auth is automatically disabled in a safe degraded mode:
+- protected routes (`/intake`, `/session`) stay locked
+- landing page shows setup guidance
+- app avoids the Auth.js JSON parse crash
+
 ### Development
 
 ```bash
@@ -88,3 +101,16 @@ pytest                # Run tests
 - Health check: `GET /api/v1/health`
 - Readiness: `GET /api/v1/ready`
 - API docs (dev only): `GET /api/docs`
+
+## Auth Troubleshooting
+
+Symptom:
+- Browser console shows `ClientFetchError` with `Unexpected token 'I'... is not valid JSON`.
+
+Cause:
+- Auth endpoint returned HTML error due missing Auth.js environment variables.
+
+Fix:
+1. Fill `apps/web/.env` from `apps/web/.env.example`.
+2. Set `AUTH_SECRET` and at least one provider credential pair.
+3. Restart the frontend dev server.
