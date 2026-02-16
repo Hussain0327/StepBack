@@ -12,7 +12,7 @@ interface SessionShellProps {
 }
 
 export function SessionShell({ onStop, onToggleMute }: SessionShellProps) {
-  const { connectionStatus } = useVoiceStore();
+  const connectionStatus = useVoiceStore((state) => state.connectionStatus);
   const isActive = connectionStatus === "connected";
 
   return (

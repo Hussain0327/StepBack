@@ -8,8 +8,16 @@ import { useVoiceStore } from "@/stores/voice-store";
 export function useVoiceSession() {
   const clientRef = useRef<VoiceClient | null>(null);
 
-  const { mood, context, addTurn, startSession, endSession, setPhase } = useSessionStore();
-  const { setConnectionStatus, setIsSpeaking, setMicrophoneStatus, reset: resetVoice } = useVoiceStore();
+  const mood = useSessionStore((state) => state.mood);
+  const context = useSessionStore((state) => state.context);
+  const addTurn = useSessionStore((state) => state.addTurn);
+  const startSession = useSessionStore((state) => state.startSession);
+  const endSession = useSessionStore((state) => state.endSession);
+  const setPhase = useSessionStore((state) => state.setPhase);
+  const setConnectionStatus = useVoiceStore((state) => state.setConnectionStatus);
+  const setIsSpeaking = useVoiceStore((state) => state.setIsSpeaking);
+  const setMicrophoneStatus = useVoiceStore((state) => state.setMicrophoneStatus);
+  const resetVoice = useVoiceStore((state) => state.reset);
 
   const start = useCallback(async () => {
     if (clientRef.current) return;

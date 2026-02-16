@@ -10,7 +10,8 @@ interface VoiceControlsProps {
 }
 
 export function VoiceControls({ onStop, onToggleMute }: VoiceControlsProps) {
-  const { microphoneStatus, connectionStatus } = useVoiceStore();
+  const microphoneStatus = useVoiceStore((state) => state.microphoneStatus);
+  const connectionStatus = useVoiceStore((state) => state.connectionStatus);
   const isConnected = connectionStatus === "connected";
   const isMuted = microphoneStatus === "muted";
 

@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     # Redis
     redis_url: str = "redis://localhost:6379/0"
 
+    # Auth (shared with NextAuth AUTH_SECRET)
+    auth_secret: str = ""
+
     # OpenAI
     openai_api_key: str = ""
 

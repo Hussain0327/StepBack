@@ -30,6 +30,7 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.24",
+    "aiosqlite>=0.20",
     "ruff>=0.9",
     "mypy>=1.14",
     "httpx>=0.28",
@@ -45,6 +46,7 @@ src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+ignore = ["B008"]  # Depends() in FastAPI parameter defaults is idiomatic
 
 [tool.mypy]
 python_version = "3.12"

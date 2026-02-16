@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useSessionStore } from "@/stores/session-store";
 import { useVoiceSession } from "@/hooks/use-voice-session";
@@ -9,18 +9,26 @@ import { Spinner } from "@/components/ui/spinner";
 
 export default function SessionPage() {
   const router = useRouter();
-  const { phase, mood, sessionId } = useSessionStore();
+  const phase = useSessionStore((state) => state.phase);
+  const mood = useSessionStore((state) => state.mood);
+  const sessionId = useSessionStore((state) => state.sessionId);
   const { start, stop, toggleMute } = useVoiceSession();
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     if (!mood) {
       router.replace("/intake");
       return;
     }
-    if (phase === "connecting") {
-      start();
+    if (phase !== "connecting") {
+      hasStartedRef.current = false;
+      return;
     }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    if (hasStartedRef.current) return;
+
+    hasStartedRef.current = true;
+    void start();
+  }, [mood, phase, router, start]);
 
   useEffect(() => {
     if (phase === "complete" && sessionId) {

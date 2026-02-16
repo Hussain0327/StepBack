@@ -5,21 +5,25 @@ import { useState, useEffect, useRef } from "react";
 export function useSessionTimer(running: boolean) {
   const [elapsed, setElapsed] = useState(0);
   const startRef = useRef<number | null>(null);
-  const rafRef = useRef<number>(0);
+  const elapsedBeforeStartRef = useRef(0);
 
   useEffect(() => {
-    if (running) {
-      startRef.current = Date.now() - elapsed * 1000;
-      const tick = () => {
-        if (startRef.current !== null) {
-          setElapsed(Math.floor((Date.now() - startRef.current) / 1000));
-        }
-        rafRef.current = requestAnimationFrame(tick);
-      };
-      rafRef.current = requestAnimationFrame(tick);
-      return () => cancelAnimationFrame(rafRef.current);
+    if (!running) {
+      startRef.current = null;
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
+    startRef.current = Date.now() - elapsedBeforeStartRef.current * 1000;
+    const tick = () => {
+      if (startRef.current === null) return;
+      const nextElapsed = Math.floor((Date.now() - startRef.current) / 1000);
+      elapsedBeforeStartRef.current = nextElapsed;
+      setElapsed(nextElapsed);
+    };
+
+    tick();
+    const intervalId = window.setInterval(tick, 1000);
+    return () => window.clearInterval(intervalId);
   }, [running]);
 
   const minutes = Math.floor(elapsed / 60);

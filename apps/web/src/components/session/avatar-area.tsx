@@ -4,7 +4,8 @@ import { AvatarPlaceholder } from "@/components/ui/avatar-placeholder";
 import { useVoiceStore } from "@/stores/voice-store";
 
 export function AvatarArea() {
-  const { isSpeaking, connectionStatus } = useVoiceStore();
+  const isSpeaking = useVoiceStore((state) => state.isSpeaking);
+  const connectionStatus = useVoiceStore((state) => state.connectionStatus);
 
   const avatarState = connectionStatus !== "connected"
     ? "idle"

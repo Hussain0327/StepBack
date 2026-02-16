@@ -10,7 +10,12 @@ import type { Mood } from "@/types/session";
 
 export default function TranscriptPage() {
   const router = useRouter();
-  const { mood, transcript, summary, startedAt, endedAt, reset } = useSessionStore();
+  const mood = useSessionStore((state) => state.mood);
+  const transcript = useSessionStore((state) => state.transcript);
+  const summary = useSessionStore((state) => state.summary);
+  const startedAt = useSessionStore((state) => state.startedAt);
+  const endedAt = useSessionStore((state) => state.endedAt);
+  const reset = useSessionStore((state) => state.reset);
 
   if (!mood || !startedAt) {
     return (
